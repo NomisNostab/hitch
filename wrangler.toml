@@ -1,0 +1,41 @@
+name = "hitch"
+main = "src/worker.js"
+compatibility_date = "2025-01-01"
+
+[assets]
+directory = "./public"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "hitch"
+migrations_dir = "migrations"
+
+# Daily email digest check (UTC). 20:00 UTC = 6am AEST / 7am AEDT.
+[triggers]
+crons = ["0 20 * * *"]
+
+# Public demo site: `npm run deploy:demo`. A separate worker and database, reset nightly, email off.
+[env.demo]
+name = "hitch-demo"
+vars = { DEMO = "1" }
+
+[[env.demo.d1_databases]]
+binding = "DB"
+database_name = "hitch-demo"
+migrations_dir = "migrations"
+
+[env.demo.triggers]
+crons = ["0 17 * * *"]
+
+# Preview of the develop branch: `npm run deploy:preview`. Same as the demo (example data, reset nightly, email off) but built from develop.
+[env.preview]
+name = "hitch-preview"
+vars = { DEMO = "1" }
+
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "hitch-preview"
+migrations_dir = "migrations"
+
+[env.preview.triggers]
+crons = ["0 17 * * *"]
